@@ -216,8 +216,13 @@ def plot_omni(omni_data: pd.DataFrame):
     for ax in axes[: len(panels)]:
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
 
-    date_str = pd.Timestamp(omni_data["date"].iloc[0]).strftime("%Y-%m-%d UTC")
-    fig.suptitle(f"OMNI — {date_str}", fontsize=13)
+    start = pd.Timestamp(omni_data["date"].iloc[0])
+    end = pd.Timestamp(omni_data["date"].iloc[-1])
+    if start.date() == end.date():
+        span_str = f"{start:%Y-%m-%d %H:%M}–{end:%H:%M} UTC"
+    else:
+        span_str = f"{start:%Y-%m-%d %H:%M} – {end:%Y-%m-%d %H:%M} UTC"
+    fig.suptitle(f"OMNI — {span_str}", fontsize=13)
     fig.autofmt_xdate(rotation=45, ha="right")
     fig.tight_layout()
     plt.show()

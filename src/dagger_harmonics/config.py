@@ -16,6 +16,7 @@ class AppConfig(BaseSettings):
         env_file=Path(__file__).parents[2] / ".env",
         env_file_encoding="utf-8",
         env_prefix="DAGGER_",
+        extra="ignore",
     )
 
 

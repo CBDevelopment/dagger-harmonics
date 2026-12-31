@@ -50,7 +50,9 @@ dev = [
 analysis = [
     "aacgmv2>=2.6",
     "cartopy>=0.23",
+    "ipykernel>=6.30.1",
     "rich>=15.0.0",
+    "seaborn>=0.13",
 ]
 
 [tool.uv]
