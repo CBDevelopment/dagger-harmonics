@@ -1,0 +1,6 @@
+{
+  "python.analysis.diagnosticMode": "openFilesOnly",
+  "python.analysis.indexing": false,
+  "python.analysis.exclude": ["**/.venv", "**/data", "**/__pycache__"],
+  "python.terminal.executeInFileDir": true
+}

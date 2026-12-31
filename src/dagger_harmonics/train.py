@@ -85,11 +85,15 @@ def _select_device(device: str | torch.device | None = None) -> torch.device:
 
     Pass an explicit device (e.g. "cuda", "cpu", a `torch.device`) to use it
     as-is. Pass nothing (the default) to auto-detect: CUDA if available,
-    else CPU.
+    else MPS (Apple GPUs), else CPU.
     """
     if device is not None:
         return torch.device(device)
-    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
 
 
 def _predict_and_target(
@@ -304,7 +308,7 @@ def train(
     save_path        : where to write the trained model weights; defaults to
                        outputs/trained_models/dagger_model.pt at the project root.
     device           : compute device ("cuda", "cpu", a `torch.device`, ...).
-                       Defaults to CUDA if available, else CPU.
+                       Defaults to CUDA, then MPS, then CPU.
     batch_size       : records per optimizer step. The paper uses 8500
                        (Table 2); the default here (256) is a size that fits
                        comfortably on a modest GPU or CPU -- raise it toward

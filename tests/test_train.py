@@ -458,9 +458,16 @@ def test_select_device_returns_explicit_torch_device_unchanged():
     assert _select_device(torch.device("cpu")) == torch.device("cpu")
 
 
-def test_select_device_defaults_to_cpu_when_cuda_unavailable(monkeypatch):
+def test_select_device_defaults_to_cpu_without_cuda_or_mps(monkeypatch):
     monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr(torch.backends.mps, "is_available", lambda: False)
     assert _select_device(None) == torch.device("cpu")
+
+
+def test_select_device_defaults_to_mps_without_cuda(monkeypatch):
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr(torch.backends.mps, "is_available", lambda: True)
+    assert _select_device(None) == torch.device("mps")
 
 
 def test_select_device_defaults_to_cuda_when_available(monkeypatch):
